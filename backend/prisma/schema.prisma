@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model User {
+  id String @id @default(uuid()) @db.Uuid
+  email String @unique
+  passwordHash String @map("password_hash")
+  documents Document[]
+  @@map("users")
+}
+model Document {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @map("user_id") @db.Uuid
+  name String
+  createdAt DateTime @default(now()) @map("created_at")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chunks Chunk[]
+  @@index([userId, createdAt])
+  @@map("documents")
+}
+model Chunk {
+  id String @id @default(uuid()) @db.Uuid
+  documentId String @map("document_id") @db.Uuid
+  page Int
+  content String
+  embedding Unsupported("vector(384)")
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  @@index([documentId])
+  @@map("chunks")
+}

@@ -1,0 +1,1 @@
+{"question":"What is reciprocal rank fusion?","answer":"It merges ranked retrieval lists by summing inverse ranks with an offset.","reference":"Reciprocal rank fusion scores each item by summing 1/(k + rank) across ranked lists.","contexts":["RRF sums 1/(k + rank) for each item across ranked lists."],"relevant_ids":["rrf-intro"],"retrieved_ids":["rrf-intro","bm25-intro"]}

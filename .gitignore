@@ -1,0 +1,11 @@
+.env
+node_modules/
+dist/
+.venv/
+.python/
+.uv-cache/
+.npm-cache/
+.model-cache/
+__pycache__/
+.pytest_cache/
+.neon

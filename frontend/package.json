@@ -1,0 +1,25 @@
+{
+  "name": "rag-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host localhost",
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.0.0",
+    "katex": "^0.16.0",
+    "remark-math": "^6.0.0",
+    "rehype-katex": "^7.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.0",
+    "vitest": "^3.2.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/vite": "^4.1.0"
+  }
+}
